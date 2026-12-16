@@ -1,5 +1,6 @@
 package com.josh.aitutor.models;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 
 import java.util.ArrayList;
@@ -49,18 +50,30 @@ public class User {
     @OneToMany(mappedBy = "creator")
     private List<Deck> createdDecks = new ArrayList<>();
 
+    @Column(name = "password_hash", nullable = false, length = 255)
+    private String passwordHash;
+    // stores hashed user passwords
+
     // getters
     public String getEmail(){
         return email;
     }
 
+    public Long getId() { return id;}
+
+    @JsonIgnore
     public Set<Deck> getStudiedDecks(){
         return studiedDecks;
     }
 
+    @JsonIgnore
     public List<Flashcard> getMistakeCards() { return mistakeCards; }
 
+    @JsonIgnore
     public List<Deck> getCreatedDecks() {return createdDecks;}
+
+    @JsonIgnore
+    public String getPasswordHash() {return passwordHash;}
 
     // setters
     public void setEmail(String email){
@@ -70,4 +83,6 @@ public class User {
     public void setCreatedDecks(List<Deck> createdDecks) {
         this.createdDecks = createdDecks;
     }
+
+    public void setPasswordHash(String passwordHash) { this.passwordHash = passwordHash;}
 }

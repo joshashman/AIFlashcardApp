@@ -9,7 +9,6 @@ import java.util.List;
 import java.util.Optional;
 
 public interface DeckRepository extends JpaRepository<Deck,Long>{
-    List<Deck> findByIsDefault(boolean isDefault);
 
     // uses built in JpaRepository methods
     // finds one deck by topic name, excludes decks already studied, and orders by lowest id

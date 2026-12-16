@@ -1,5 +1,6 @@
 package com.josh.aitutor.models;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 
 import java.util.List;
@@ -46,6 +47,7 @@ public class Deck {
         return flashcardList;
     }
 
+    @JsonIgnore
     public User getCreator() { return creator;}
 
     // setters

@@ -1,5 +1,6 @@
 package com.josh.aitutor.models;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 
 @Entity
@@ -47,6 +48,7 @@ public class Flashcard {
 
     public Long getId() { return id; }
 
+    @JsonIgnore
     public Deck getDeck(){ return this.deck;}
 
     // setters
