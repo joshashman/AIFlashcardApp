@@ -5,9 +5,11 @@ import com.josh.aitutor.models.Deck;
 import com.josh.aitutor.models.User;
 import com.josh.aitutor.repositories.DeckRepository;
 import com.josh.aitutor.repositories.UserRepository;
+import org.springframework.stereotype.Service;
 
 import java.util.*;
 
+@Service
 public class DashboardService {
 
     private final DeckRepository deckRepository;

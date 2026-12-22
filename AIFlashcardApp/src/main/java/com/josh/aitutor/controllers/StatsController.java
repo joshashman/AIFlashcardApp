@@ -34,7 +34,7 @@ public class StatsController {
         return ResponseEntity.ok(stats);
     }
 
-    @GetMapping("/mistake-deck")
+    @GetMapping("/mistakes")
     public ResponseEntity<Deck> getMistakeDeck(Authentication authentication){
         User user = userService.resolveUser(authentication);
         Deck mistakeDeck = statsService.getMistakeDeck(user.getId());
